@@ -5,6 +5,8 @@ integrity, built with Qt 6 / QML on top of a Qt-free C++20 hashing core.
 
 ![MediaHasher main window](docs/images/mediahasher_screenshot_01.png)
 
+Release history: [CHANGELOG.md](CHANGELOG.md).
+
 ## Project layout
 
 - **`MediaHash/`**: the core library (`MediaHash`), a small command-line
