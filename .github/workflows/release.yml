@@ -193,6 +193,11 @@ jobs:
     needs: [build-windows, build-macos]
     runs-on: ubuntu-latest
     steps:
+      # First: checkout empties the workspace, which would take the
+      # downloaded assets with it.
+      - name: Check out the changelog
+        uses: actions/checkout@v4
+
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
@@ -202,10 +207,16 @@ jobs:
       - name: List assets
         run: ls -l release-assets
 
+      # The description is the tag's section of CHANGELOG.md; a tag with no
+      # section fails here instead of publishing a blank release.
+      - name: Extract release notes
+        run: bash scripts/release-notes.sh "${GITHUB_REF_NAME#v}" > release-notes.md
+
       - name: Create draft GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           name: MediaHasher ${{ github.ref_name }}
+          body_path: release-notes.md
           draft: true
           files: release-assets/*
           fail_on_unmatched_files: true
